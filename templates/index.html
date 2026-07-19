@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MindSignal — Stress Detection</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-left">
+    <div class="brand">
+      <div class="brand-pulse"></div>
+      <span class="brand-name">MindSignal</span>
+      <span class="brand-tag">AI</span>
+    </div>
+  </div>
+  <div class="nav-center">
+    <div class="nav-tabs">
+      <button class="nav-tab active">Dashboard</button>
+      <button class="nav-tab">History</button>
+      <button class="nav-tab">Settings</button>
+    </div>
+  </div>
+  <div class="nav-right">
+    {% if demo_mode %}
+    <div class="demo-pill">Demo Mode</div>
+    {% else %}
+    <div class="live-pill">Live Model</div>
+    {% endif %}
+    <div class="user-avatar">K</div>
+  </div>
+</nav>
+
+<div class="hero-strip">
+  <div class="hero-left">
+    <h1 class="hero-title">Wellbeing Dashboard</h1>
+    <p class="hero-sub">Passive stress detection · StudentLife dataset · Random Forest</p>
+  </div>
+  <div class="hero-right">
+    <div class="hero-stat">
+      <span class="hero-stat-val" id="hero-score">—</span>
+      <span class="hero-stat-lbl">Risk Score</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-val" id="hero-streak">18</span>
+      <span class="hero-stat-lbl">Days left</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-val">5</span>
+      <span class="hero-stat-lbl">Signals</span>
+    </div>
+  </div>
+</div>
+
+<div class="main-grid">
+
+  <div class="col-inputs">
+    <div class="section-label">Today's Signals</div>
+
+    <div class="signal-card" id="sig-sleep">
+      <div class="signal-header">
+        <div class="signal-icon">🌙</div>
+        <div class="signal-meta">
+          <div class="signal-name">Sleep</div>
+          <div class="signal-desc">Hours last night</div>
+        </div>
+        <div class="signal-val" id="lbl-sleep">7.0h</div>
+      </div>
+      <input class="slider" type="range" id="sl-sleep" min="0" max="12" step="0.5" value="7" oninput="sliderChange('sleep', this.value, 'h')"/>
+      <div class="slider-track-labels"><span>0h</span><span>6h</span><span>12h</span></div>
+      <div class="signal-status" id="st-sleep">Normal range</div>
+    </div>
+
+    <div class="signal-card" id="sig-conv">
+      <div class="signal-header">
+        <div class="signal-icon">💬</div>
+        <div class="signal-meta">
+          <div class="signal-name">Conversations</div>
+          <div class="signal-desc">Social interactions today</div>
+        </div>
+        <div class="signal-val" id="lbl-conv">5</div>
+      </div>
+      <input class="slider" type="range" id="sl-conv" min="0" max="30" step="1" value="5" oninput="sliderChange('conv', this.value, '')"/>
+      <div class="slider-track-labels"><span>0</span><span>15</span><span>30</span></div>
+      <div class="signal-status" id="st-conv">Normal range</div>
+    </div>
+
+    <div class="signal-card" id="sig-unlocks">
+      <div class="signal-header">
+        <div class="signal-icon">📱</div>
+        <div class="signal-meta">
+          <div class="signal-name">Phone Unlocks</div>
+          <div class="signal-desc">Screen checks today</div>
+        </div>
+        <div class="signal-val" id="lbl-unlocks">50</div>
+      </div>
+      <input class="slider" type="range" id="sl-unlocks" min="0" max="200" step="5" value="50" oninput="sliderChange('unlocks', this.value, '')"/>
+      <div class="slider-track-labels"><span>0</span><span>100</span><span>200+</span></div>
+      <div class="signal-status" id="st-unlocks">Normal range</div>
+    </div>
+
+    <div class="signal-card" id="sig-stationary">
+      <div class="signal-header">
+        <div class="signal-icon">🪑</div>
+        <div class="signal-meta">
+          <div class="signal-name">Sedentary Time</div>
+          <div class="signal-desc">% of day stationary</div>
+        </div>
+        <div class="signal-val" id="lbl-stationary">50%</div>
+      </div>
+      <input class="slider" type="range" id="sl-stationary" min="0" max="100" step="5" value="50" oninput="sliderChange('stationary', this.value, '%')"/>
+      <div class="slider-track-labels"><span>Active</span><span>Mixed</span><span>Sedentary</span></div>
+      <div class="signal-status" id="st-stationary">Normal range</div>
+    </div>
+
+    <div class="signal-card" id="sig-screen">
+      <div class="signal-header">
+        <div class="signal-icon">🖥️</div>
+        <div class="signal-meta">
+          <div class="signal-name">Screen Time</div>
+          <div class="signal-desc">Total minutes today</div>
+        </div>
+        <div class="signal-val" id="lbl-screen">150m</div>
+      </div>
+      <input class="slider" type="range" id="sl-screen" min="0" max="600" step="10" value="150" oninput="sliderChange('screen', this.value, 'm')"/>
+      <div class="slider-track-labels"><span>0</span><span>5hr</span><span>10hr</span></div>
+      <div class="signal-status" id="st-screen">Normal range</div>
+    </div>
+
+    <button class="btn-analyze" onclick="analyze()">
+      <span class="btn-icon">⚡</span>
+      <span class="btn-text">Analyze Now</span>
+      <span class="btn-spinner hidden" id="spinner">◌</span>
+    </button>
+
+    <button class="btn-simulate" onclick="simulateCrisis()">Simulate crisis scenario →</button>
+    <button class="btn-simulate" onclick="simulateHealthy()" style="margin-top:6px">Simulate healthy scenario →</button>
+  </div>
+
+  <div class="col-main">
+
+    <div class="row-top">
+      <div class="card card-gauge">
+        <div class="card-header">Risk Score</div>
+        <div class="gauge-container">
+          <svg class="gauge-svg" viewBox="0 0 220 130">
+            <path d="M 25 115 A 90 90 0 0 1 195 115" fill="none" stroke="#1a2235" stroke-width="16" stroke-linecap="round"/>
+            <path id="gauge-arc" d="M 25 115 A 90 90 0 0 1 195 115" fill="none" stroke="#4ade80" stroke-width="16" stroke-linecap="round" stroke-dasharray="283" stroke-dashoffset="283" style="transition: stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1), stroke 0.6s ease"/>
+            <text id="gauge-number" x="110" y="100" text-anchor="middle" font-family="Inter" font-weight="800" font-size="40" fill="#f1f5f9">—</text>
+            <text x="110" y="118" text-anchor="middle" font-family="Inter" font-size="11" fill="#475569">out of 100</text>
+          </svg>
+        </div>
+        <div id="gauge-tier-badge" class="tier-badge tier-low">Awaiting analysis</div>
+        <div class="gauge-scale">
+          <span class="scale-low">Low</span>
+          <span class="scale-med">Medium</span>
+          <span class="scale-high">High</span>
+        </div>
+      </div>
+
+      <div class="card card-status">
+        <div class="card-header">Status Analysis</div>
+        <div class="status-message" id="status-msg">Adjust the signals on the left and click <strong>Analyze Now</strong> to run the model.</div>
+
+        <div class="sos-alert hidden" id="sos-alert">
+          <div class="sos-top">
+            <div class="sos-icon">🆘</div>
+            <div>
+              <div class="sos-title">SOS Alert Triggered</div>
+              <div class="sos-sub">Risk score exceeds safety threshold</div>
+            </div>
+          </div>
+          <div class="sos-body">High-risk combination detected: sleep deficit + social withdrawal + elevated phone usage. Trusted contact notified.</div>
+          <div class="sos-contact">
+            <div class="contact-ava">A</div>
+            <div class="contact-info">
+              <div class="contact-name">Amit Kumar</div>
+              <div class="contact-role">Trusted Contact</div>
+            </div>
+            <div class="contact-sent">✓ Sent</div>
+          </div>
+        </div>
+
+        <div class="tier-legend">
+          <div class="legend-item" id="leg-low"><div class="legend-dot dot-low"></div><span>Low (0–40)</span></div>
+          <div class="legend-item" id="leg-medium"><div class="legend-dot dot-medium"></div><span>Medium (40–70)</span></div>
+          <div class="legend-item" id="leg-high"><div class="legend-dot dot-high"></div><span>High (70+)</span></div>
+        </div>
+
+        <div class="model-info">
+          <span class="model-chip">Random Forest</span>
+          <span class="model-chip">StudentLife</span>
+          <span class="model-chip">5 signals</span>
+          {% if demo_mode %}
+          <span class="model-chip chip-demo">Demo</span>
+          {% else %}
+          <span class="model-chip chip-live">Live</span>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-chart">
+      <div class="card-header">30-Day Risk Trend <span class="chart-badge" id="chart-badge">—</span></div>
+      <div class="chart-container">
+        <canvas id="trend-chart"></canvas>
+      </div>
+    </div>
+
+    <div class="card card-nudges">
+      <div class="card-header">Personalised Nudges</div>
+      <div class="nudge-grid" id="nudge-grid">
+        <div class="nudge-empty">Run analysis to see personalised recommendations</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,780 @@
+/* ================================================================
+   MindSignal — Professional Dark UI
+   CSS LESSON: Every property is commented to teach you
+   ================================================================ */
+
+/* CSS LESSON 1: Custom Properties (CSS Variables)
+   Define once here, use everywhere with var(--name).
+   Change one value here = changes the whole app. */
+:root {
+  /* Backgrounds — layered from darkest to lightest */
+  --bg-0: #060b14;         /* page background */
+  --bg-1: #0d1424;         /* card background */
+  --bg-2: #111d30;         /* input background */
+  --bg-3: #172038;         /* hover state */
+
+  /* Borders */
+  --border-subtle: rgba(255,255,255,0.06);
+  --border-light:  rgba(255,255,255,0.10);
+
+  /* Text */
+  --text-100: #f1f5f9;     /* primary — headings */
+  --text-200: #94a3b8;     /* secondary — body */
+  --text-300: #475569;     /* muted — hints */
+  --text-400: #2d3f55;     /* very muted */
+
+  /* Accent colours */
+  --green:  #4ade80;
+  --yellow: #fbbf24;
+  --red:    #f87171;
+  --blue:   #60a5fa;
+  --purple: #a78bfa;
+
+  /* Glow effects */
+  --glow-green:  0 0 20px rgba(74,222,128,0.15);
+  --glow-yellow: 0 0 20px rgba(251,191,36,0.15);
+  --glow-red:    0 0 20px rgba(248,113,113,0.20);
+  --glow-blue:   0 0 20px rgba(96,165,250,0.15);
+
+  /* Spacing */
+  --radius: 14px;
+  --radius-sm: 8px;
+  --radius-xs: 6px;
+
+  /* Transitions */
+  --transition: 0.2s ease;
+  --transition-slow: 0.5s ease;
+}
+
+* {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* CSS LESSON 2: Reset
+   Browsers add their own margins/paddings by default.
+   We reset everything to 0 so we control all spacing. */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* CSS LESSON 3: Base styles
+   font-family: Inter is our custom Google Font — modern and clean.
+   -webkit-font-smoothing makes text sharper on Mac/Chrome. */
+html, body {
+  height: 100%;
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg-0);
+  color: var(--text-100);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ================================================================
+   NAVBAR
+   ================================================================ */
+
+/* CSS LESSON 4: Flexbox
+   display:flex makes children sit in a row by default.
+   justify-content:space-between pushes children to opposite ends.
+   align-items:center vertically centres everything. */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 58px;
+  padding: 0 24px;
+  background: var(--bg-1);
+  border-bottom: 1px solid var(--border-subtle);
+  position: sticky;    /* stays at top when you scroll */
+  top: 0;
+  z-index: 100;        /* sits above other elements */
+  backdrop-filter: blur(12px);  /* glass blur effect */
+}
+
+.nav-left, .nav-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;           /* gap = space between flex children */
+  min-width: 180px;
+}
+
+.nav-right { justify-content: flex-end; }
+
+/* Brand */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* CSS LESSON 5: Animation
+   @keyframes defines start and end states.
+   animation applies it with duration and repeat. */
+.brand-pulse {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 0 rgba(74,222,128,0.4);
+  animation: pulse 2.5s infinite;
+}
+
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 0    rgba(74,222,128,0.4); }
+  50%  { box-shadow: 0 0 0 8px  rgba(74,222,128,0); }
+  100% { box-shadow: 0 0 0 0    rgba(74,222,128,0); }
+}
+
+.brand-name {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--text-100);
+}
+
+.brand-tag {
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(96,165,250,0.15);
+  color: var(--blue);
+  letter-spacing: 1px;
+}
+
+/* Nav tabs */
+.nav-tabs {
+  display: flex;
+  gap: 2px;
+  background: var(--bg-2);
+  padding: 3px;
+  border-radius: var(--radius-xs);
+}
+
+.nav-tab {
+  padding: 5px 16px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-300);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.nav-tab:hover { color: var(--text-200); }
+
+.nav-tab.active {
+  background: var(--bg-3);
+  color: var(--text-100);
+  font-weight: 500;
+}
+
+/* Pill badges */
+.demo-pill, .live-pill {
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-weight: 500;
+}
+
+.demo-pill {
+  background: rgba(251,191,36,0.1);
+  color: var(--yellow);
+  border: 1px solid rgba(251,191,36,0.2);
+}
+
+.live-pill {
+  background: rgba(74,222,128,0.1);
+  color: var(--green);
+  border: 1px solid rgba(74,222,128,0.2);
+}
+
+/* User avatar */
+.user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue), var(--purple));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: white;
+}
+
+/* ================================================================
+   HERO STRIP
+   ================================================================ */
+.hero-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  background: linear-gradient(135deg,
+    rgba(96,165,250,0.05) 0%,
+    rgba(167,139,250,0.05) 100%);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.hero-title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--text-100);
+  margin-bottom: 2px;
+}
+
+.hero-sub {
+  font-size: 12px;
+  color: var(--text-300);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.hero-right {
+  display: flex;
+  gap: 32px;
+}
+
+.hero-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.hero-stat-val {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text-100);
+  font-family: 'JetBrains Mono', monospace;
+  line-height: 1;
+}
+
+.hero-stat-lbl {
+  font-size: 11px;
+  color: var(--text-300);
+}
+
+/* ================================================================
+   MAIN GRID
+   CSS LESSON 6: CSS Grid
+   Two columns: 300px fixed for inputs, rest for dashboard
+   ================================================================ */
+.main-grid {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 0;
+  min-height: calc(100vh - 58px - 64px);
+}
+
+/* ── INPUT COLUMN ── */
+.col-inputs {
+  background: var(--bg-1);
+  border-right: 1px solid var(--border-subtle);
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+}
+
+.section-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-400);
+  padding: 0 4px;
+}
+
+/* Signal cards (input containers) */
+.signal-card {
+  background: var(--bg-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  transition: border-color var(--transition);
+}
+
+.signal-card:hover {
+  border-color: var(--border-light);
+}
+
+/* Warning state — JS adds this class when value is bad */
+.signal-card.warn {
+  border-color: rgba(251,191,36,0.3);
+  background: rgba(251,191,36,0.03);
+}
+
+.signal-card.danger {
+  border-color: rgba(248,113,113,0.3);
+  background: rgba(248,113,113,0.03);
+}
+
+.signal-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.signal-icon {
+  font-size: 18px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-3);
+  border-radius: var(--radius-xs);
+  flex-shrink: 0;
+}
+
+.signal-meta { flex: 1; }
+
+.signal-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-100);
+}
+
+.signal-desc {
+  font-size: 11px;
+  color: var(--text-300);
+}
+
+.signal-val {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-100);
+  font-family: 'JetBrains Mono', monospace;
+  min-width: 44px;
+  text-align: right;
+}
+
+/* ── CUSTOM RANGE SLIDER ── */
+.slider {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 3px;
+  background: var(--bg-3);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+  margin-bottom: 4px;
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--blue);
+  cursor: pointer;
+  box-shadow: 0 0 0 3px rgba(96,165,250,0.2);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.slider::-webkit-slider-thumb:hover {
+  transform: scale(1.3);
+  box-shadow: 0 0 0 5px rgba(96,165,250,0.2);
+}
+
+.slider-track-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--text-400);
+}
+
+.signal-status {
+  font-size: 11px;
+  color: var(--green);
+  margin-top: 6px;
+  font-weight: 500;
+  transition: color var(--transition);
+}
+
+.signal-status.warn   { color: var(--yellow); }
+.signal-status.danger { color: var(--red); }
+
+/* ── BUTTONS ── */
+.btn-analyze {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 13px;
+  background: var(--blue);
+  color: #060b14;
+  font-size: 14px;
+  font-weight: 700;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: opacity var(--transition), transform var(--transition),
+              box-shadow var(--transition);
+  box-shadow: var(--glow-blue);
+  margin-top: 4px;
+}
+
+.btn-analyze:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+  box-shadow: 0 0 30px rgba(96,165,250,0.25);
+}
+
+.btn-analyze:active { transform: translateY(0); }
+
+.btn-icon { font-size: 16px; }
+
+.btn-spinner {
+  display: inline-block;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.btn-simulate {
+  width: 100%;
+  padding: 8px;
+  background: transparent;
+  color: var(--text-300);
+  font-size: 12px;
+  border: 1px dashed var(--border-light);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition);
+  font-family: inherit;
+}
+
+.btn-simulate:hover {
+  color: var(--red);
+  border-color: rgba(248,113,113,0.4);
+  background: rgba(248,113,113,0.03);
+}
+
+/* ── MAIN COLUMN ── */
+.col-main {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+}
+
+/* ── CARDS ── */
+.card {
+  background: var(--bg-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: 20px;
+  transition: border-color var(--transition);
+}
+
+.card-header {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-300);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ── TOP ROW ── */
+.row-top {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 16px;
+}
+
+/* ── GAUGE ── */
+.card-gauge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.gauge-container { width: 100%; max-width: 220px; }
+.gauge-svg       { width: 100%; overflow: visible; }
+
+.tier-badge {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 20px;
+  border-radius: 99px;
+  margin-top: 8px;
+  transition: all var(--transition-slow);
+}
+
+.tier-low    { background: rgba(74,222,128,0.1);  color: var(--green);  border: 1px solid rgba(74,222,128,0.2); }
+.tier-medium { background: rgba(251,191,36,0.1);  color: var(--yellow); border: 1px solid rgba(251,191,36,0.2); }
+.tier-high   { background: rgba(248,113,113,0.1); color: var(--red);    border: 1px solid rgba(248,113,113,0.2); }
+
+.gauge-scale {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.scale-low  { font-size: 10px; color: var(--green); }
+.scale-med  { font-size: 10px; color: var(--yellow); }
+.scale-high { font-size: 10px; color: var(--red); }
+
+/* ── STATUS CARD ── */
+.card-status {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.status-message {
+  font-size: 13px;
+  color: var(--text-200);
+  line-height: 1.7;
+  padding: 14px;
+  background: var(--bg-2);
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--border-light);
+  transition: border-color var(--transition-slow);
+  min-height: 60px;
+}
+
+.status-message.low    { border-color: var(--green); }
+.status-message.medium { border-color: var(--yellow); }
+.status-message.high   { border-color: var(--red); }
+
+/* ── SOS ALERT ── */
+.sos-alert {
+  background: rgba(248,113,113,0.06);
+  border: 1px solid rgba(248,113,113,0.25);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  animation: sos-flash 1.5s ease-in-out 4;
+}
+
+@keyframes sos-flash {
+  0%, 100% { border-color: rgba(248,113,113,0.25); }
+  50%       { border-color: rgba(248,113,113,0.7); box-shadow: var(--glow-red); }
+}
+
+.sos-alert.hidden { display: none; }
+
+.sos-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.sos-icon { font-size: 22px; }
+
+.sos-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--red);
+}
+
+.sos-sub {
+  font-size: 11px;
+  color: var(--text-300);
+}
+
+.sos-body {
+  font-size: 12px;
+  color: var(--text-200);
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.sos-contact {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-2);
+  padding: 10px 12px;
+  border-radius: var(--radius-xs);
+}
+
+.contact-ava {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue), var(--purple));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: white;
+  flex-shrink: 0;
+}
+
+.contact-info { flex: 1; }
+
+.contact-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-100);
+}
+
+.contact-role {
+  font-size: 11px;
+  color: var(--text-300);
+}
+
+.contact-sent {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--green);
+}
+
+/* ── TIER LEGEND ── */
+.tier-legend {
+  display: flex;
+  gap: 16px;
+  margin-top: auto;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text-300);
+  opacity: 0.35;
+  transition: opacity var(--transition-slow);
+}
+
+.legend-item.active { opacity: 1; color: var(--text-200); }
+
+.legend-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.dot-low    { background: var(--green); }
+.dot-medium { background: var(--yellow); }
+.dot-high   { background: var(--red); }
+
+/* Model info chips */
+.model-info {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.model-chip {
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: var(--bg-2);
+  color: var(--text-300);
+  border: 1px solid var(--border-subtle);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.chip-demo { color: var(--yellow); border-color: rgba(251,191,36,0.2); }
+.chip-live { color: var(--green);  border-color: rgba(74,222,128,0.2); }
+
+/* ── CHART ── */
+.card-chart { }
+
+.chart-badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--bg-2);
+  color: var(--text-300);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.chart-container {
+  height: 160px;
+  position: relative;
+}
+
+#trend-chart {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* ── NUDGES ── */
+.nudge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 12px;
+}
+
+.nudge-empty {
+  grid-column: 1/-1;
+  text-align: center;
+  color: var(--text-300);
+  font-size: 13px;
+  padding: 24px;
+}
+
+/* CSS LESSON 7: Animation on new elements
+   JS will add nudge cards dynamically.
+   fadeUp plays when they appear. */
+.nudge-item {
+  background: var(--bg-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  animation: fadeUp 0.4s ease both;
+  border-left: 3px solid transparent;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.nudge-item.high   { border-left-color: var(--red); }
+.nudge-item.medium { border-left-color: var(--yellow); }
+.nudge-item.low    { border-left-color: var(--green); }
+
+.nudge-emoji { font-size: 20px; }
+
+.nudge-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-100);
+}
+
+.nudge-body {
+  font-size: 12px;
+  color: var(--text-200);
+  line-height: 1.5;
+}
+
+/* ── UTILITY ── */
+.hidden { display: none !important; }
+
+/* ── RESPONSIVE ──
+   CSS LESSON 8: Media queries
+   When screen is smaller than 900px, switch to single column */
+@media (max-width: 900px) {
+  .main-grid { grid-template-columns: 1fr; }
+  .row-top   { grid-template-columns: 1fr; }
+  .hero-right { display: none; }
+}
