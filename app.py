@@ -284,22 +284,23 @@ def predict():
     screen_time = float(data.get("screen_time", 150))
 
     # Run prediction
-    score = predict_risk(sleep, conv, unlocks, stationary, screen_time)
+    score = float(sleep, conv, unlocks, stationary, screen_time)
     tier  = get_tier(score)
 
     # LESSON 10: jsonify()
     # Converts a Python dict to a proper JSON HTTP response.
     # The browser's JavaScript receives this and reads it.
     return jsonify({
-        "score":   score,
-        "tier":    tier,
-        "label":   tier.capitalize() + " Risk",
-        "message": get_status_message(tier, score),
-        "nudges":  get_nudges(score, sleep, conv, unlocks),
-        "trend":   generate_trend(score),
-        "sos":     score >= 75,
-        "demo":    DEMO_MODE
-    })
+    "score": float(score),
+    "tier": tier,
+    "label": tier.capitalize() + " Risk",
+    "message": get_status_message(tier, score),
+    "nudges": get_nudges(score, sleep, conv, unlocks),
+    "trend": generate_trend(score),
+    "sos": bool(score >= 75),
+    "demo": bool(DEMO_MODE)
+})
+    
 
 
 # ================================================================
