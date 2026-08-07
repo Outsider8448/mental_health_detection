@@ -56,7 +56,7 @@ over 10 weeks with validated stress labels.
 
 ## Live Demo
 
-[mindsignal.onrender.com](https://mindsignal.onrender.com)
+[mindsignal-v1.onrender.com](https://mindsignal-v1.onrender.com)
 
 ---
 
